@@ -22,6 +22,8 @@ node --version && npm --version && git --version
 
 > 📘 Raspberry Pi: vedi [CONFIGURAZIONE_SERVER.md](server/CONFIGURAZIONE_SERVER.md#2-installazione-nodejs-e-npm)
 
+> 🐳 **Alternativa**: Usa il [Dev Container](../.devcontainer/README.md) per un ambiente di sviluppo preconfigurato con VS Code!
+
 ---
 
 ### 1. Installazione

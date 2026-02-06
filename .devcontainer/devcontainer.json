@@ -1,0 +1,72 @@
+{
+  "name": "PandaOS Cluster Development",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:1-20-bookworm",
+  
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": true,
+      "configureZshAsDefaultShell": true,
+      "installOhMyZsh": true
+    }
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "bradlc.vscode-tailwindcss",
+        "ms-vscode.vscode-typescript-next",
+        "formulahendry.auto-rename-tag",
+        "dsznajder.es7-react-js-snippets",
+        "burkeholland.simple-react-snippets",
+        "pmneo.tsimporter",
+        "yoavbls.pretty-ts-errors",
+        "styled-components.vscode-styled-components",
+        "ms-azuretools.vscode-docker",
+        "eamodio.gitlens",
+        "ritwickdey.liveserver",
+        "golang.go"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "zsh",
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.codeActionsOnSave": {
+          "source.fixAll.eslint": "explicit"
+        },
+        "eslint.validate": [
+          "javascript",
+          "javascriptreact",
+          "typescript",
+          "typescriptreact"
+        ],
+        "typescript.updateImportsOnFileMove.enabled": "always",
+        "javascript.updateImportsOnFileMove.enabled": "always"
+      }
+    }
+  },
+
+  "forwardPorts": [3001, 5173],
+  "portsAttributes": {
+    "3001": {
+      "label": "Server (WebSocket)",
+      "onAutoForward": "notify"
+    },
+    "5173": {
+      "label": "Client (Vite)",
+      "onAutoForward": "openBrowser"
+    }
+  },
+
+  "postCreateCommand": "npm run install:all",
+
+  "remoteUser": "node",
+
+  "mounts": [
+    "source=${localWorkspaceFolder}/.bash_history,target=/home/node/.bash_history,type=bind,consistency=cached",
+    "source=${localWorkspaceFolder}/.zsh_history,target=/home/node/.zsh_history,type=bind,consistency=cached"
+  ]
+}

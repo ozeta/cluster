@@ -59,3 +59,7 @@ bun.lockb
 
 # PM2
 .pm2/
+
+# Shell history (for devcontainer)
+.bash_history
+.zsh_history
